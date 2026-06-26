@@ -8,6 +8,9 @@ import java.util.Date;   // (nao usado)
 
 public class Estoque {
 
+    private static final double DESCONTO = 0.1;
+    private static final double MIN_PARA_RECEBER_DESCONTO = 100;
+
     static String SENHA_ADMIN = "1234";  // senha do admin
 
     static ArrayList<Produto> produtos = new ArrayList<>();
@@ -35,11 +38,7 @@ public class Estoque {
             if (produtos.get(i).nome.equals(nome)) {
                 if (produtos.get(i).qtd >= quantidade) {
                     produtos.get(i).qtd = produtos.get(i).qtd - quantidade;
-                    double total = produtos.get(i).preco * quantidade;
-                    // desconto pra compras grandes
-                    if (total > 100) {
-                        total = total - total * 0.1;
-                    }
+                    double total = calcular_total(produtos.get(i).preco, quantidade);
                     System.out.println("Venda realizada. Total: " + total);
                     return total;
                 } else {
@@ -54,11 +53,13 @@ public class Estoque {
 
     // calcula o total de uma compra (usado no relatorio)
     static double calcular_total(double preco, int quantidade) {
-        double t = preco * quantidade;
-        if (t > 200) {              // limite diferente do usado em vender()
-            t = t - t * 0.15;       // desconto diferente do usado em vender()
+        double total = preco * quantidade;
+
+        if (total > MIN_PARA_RECEBER_DESCONTO) {             
+            total = total * (1.0 - DESCONTO);
         }
-        return t;
+
+        return total;
     }
 
     static void listar() {
