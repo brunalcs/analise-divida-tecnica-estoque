@@ -95,34 +95,66 @@ public class Estoque {
         // TODO: implementar de verdade
     }
 
+    private static String readTextField(Scanner sc, String field)  {
+        System.out.printf("%s: ", field);
+        return sc.next();
+    }
+
+     private static double readDoubleField(Scanner sc, String field)  {
+        String value = readTextField(sc, field);
+        double FALLBACK_VALUE = 0;
+
+        try {
+            return Double.parseDouble(value);
+        } catch (NumberFormatException ex) {
+            System.out.printf("%s deve ser um valor numerico.\n", field);
+            return FALLBACK_VALUE;
+        }
+    }
+
+    private static int readIntField(Scanner sc, String field)  {
+        String value = readTextField(sc, field);
+        int FALLBACK_VALUE = 0;
+
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException ex) {
+            System.out.printf("%s deve ser um valor numerico.\n", field);
+            return FALLBACK_VALUE;
+        }
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         while (true) {
             System.out.println("\n1-Cadastrar  2-Vender  3-Listar  4-Estoque baixo  5-Admin  0-Sair");
-            System.out.print("Opcao: ");
-            String op = sc.next();
+            String op = readTextField(sc, "Opção");
+
             if (op.equals("1")) {
-                System.out.print("Nome: ");
-                String n = sc.next();
-                System.out.print("Preco: ");
-                double p = Double.parseDouble(sc.next());   // quebra se digitar texto
-                System.out.print("Qtd: ");
-                int q = Integer.parseInt(sc.next());        // quebra se digitar texto
-                add(n, p, q);
+                String nome = readTextField(sc, "Nome");
+
+                double preco = readDoubleField(sc, "Preco");
+                if (preco == 0) continue;
+
+                int quantidade = readIntField(sc, "Qtd");
+                if (quantidade == 0) continue;
+
+                add(nome, preco, quantidade);
             } else if (op.equals("2")) {
-                System.out.print("Nome do produto: ");
-                String n = sc.next();
-                System.out.print("Quantidade: ");
-                int q = Integer.parseInt(sc.next());
-                vender(n, q);
+                String nome = readTextField(sc, "Nome do produto");
+
+                int quantidade = readIntField(sc, "Quantidade");
+                if (quantidade == 0) continue;
+
+                vender(nome, quantidade);
             } else if (op.equals("3")) {
                 listar();
             } else if (op.equals("4")) {
                 relatorio_estoque_baixo();
             } else if (op.equals("5")) {
-                System.out.print("Senha: ");
-                String s = sc.next();
-                if (s.equals(SENHA_ADMIN)) {
+                String senha = readTextField(sc, "Senha");
+
+                if (senha.equals(SENHA_ADMIN)) {
                     System.out.println("Acesso liberado");
                 } else {
                     System.out.println("Senha errada");
